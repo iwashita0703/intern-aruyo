@@ -1,10 +1,29 @@
 # intern-aruyo
 
-`20261117`ブランチでは、`--search parallel`によるBM25とGBrainの並行検索を検証しています。
-結果と制約は[並行検索の実験記録](./Hermes%20Agent型/GBRAIN_PARALLEL.md)を参照してください。
-
 会議ログの前処理、検索、根拠付き回答、Slack連携を行うコードです。
 「Hermes Agent型」は独自実装の名称で、外部のHermes Agent本体は使用していません。
+
+## 使い方
+
+### サンプルの会議ログに質問する
+
+Python 3.11以降と、自分のGemini APIキーを用意します。リポジトリをクローンし、ルートフォルダで以下を実行すると、同梱の架空の会議ログをBM25で検索し、Geminiが回答を生成します。
+
+```bash
+git clone https://github.com/iwashita0703/intern-aruyo.git
+cd intern-aruyo
+export GEMINI_API_KEY="取得したGemini APIキー"
+python3 "Hermes Agent型/hermes_agent.py" "問い合わせ対応で決まったことは？" --docs-dir "データベース例/会議ログ" --provider gemini --search keyword
+```
+
+Windows PowerShellでは、環境変数を `$env:GEMINI_API_KEY="取得したGemini APIキー"` で設定し、`python3` の代わりに `python` を使います。自分の会議ログを使う場合は、`--docs-dir` を会議ログの `.md` または `.txt` が入ったフォルダに変更します。
+
+- **Google Meet・Nottaの文字起こしを整形する** → [文字起こし整形の手順](./notta・googlemeeting議事録整形/README.md)
+- **Slackから質問する** → [Slack Botの起動](#slack-botの起動)
+- **n8nで処理をつなぐ** → [n8nワークフローの起動手順](./n8n/README.md)
+
+`20261117`ブランチでは、`--search parallel`によるBM25とGBrainの並行検索を検証しています。
+結果と制約は[並行検索の実験記録](./Hermes%20Agent型/GBRAIN_PARALLEL.md)を参照してください。
 
 ## 共同開発での担当範囲（@iwashita0703）
 
